@@ -28,7 +28,8 @@
   --card-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 50px -18px rgba(31,31,35,.18),0 4px 12px rgba(31,31,35,.05);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;touch-action:manipulation}
+a,button,summary,input,select,textarea,label{touch-action:manipulation}
 body{margin:0;background:var(--mist);color:var(--graphite);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -315,7 +316,7 @@ dialog::backdrop{background:rgba(24,24,27,.86);backdrop-filter:blur(6px)}
   <div class="wrap hero-grid">
     <div>
       <span class="pill"><i></i>Лендинги для экспертов и бизнеса</span>
-      <h1>Сайт, который готов к рекламе с первого дня</h1>
+      <h1>Сайт, который готов к&nbsp;рекламе с&nbsp;первого дня</h1>
       <p class="lead">Делаю одностраничные сайты под ключ: структура, тексты, дизайн и форма заявки. Заявки сразу приходят туда, где вам удобнее: в Google Таблицу или в Telegram.</p>
       <p class="exp"><i></i>Больше 5 лет в маркетинге. Знаю, что нужно сайту, чтобы реклама приносила заявки.</p>
       <div class="cta">
