@@ -150,9 +150,10 @@ h1{font:800 clamp(36px,4.6vw,64px)/1.04 var(--display);letter-spacing:-.045em;ma
 .dots i.on{width:24px;background:var(--pink)}
 
 /* tariffs */
+p,li,dd,.lead{text-wrap:pretty}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch;max-width:900px;margin:0 auto}
 .plan{background:linear-gradient(160deg,#FBFBFC,#F1F1F3);border-radius:var(--r);padding:34px 32px 32px;box-shadow:var(--card-shadow);display:flex;flex-direction:column}
-.plan.hot{position:relative;overflow:hidden;background:linear-gradient(160deg,#2C2C31 0%,#1F1F23 100%);color:#F4F4F6;box-shadow:0 40px 70px -26px rgba(31,31,35,.55);transform:translateY(-14px)}
+.plan.hot{position:relative;overflow:hidden;background:linear-gradient(160deg,#2C2C31 0%,#1F1F23 100%);color:#F4F4F6;box-shadow:0 40px 70px -26px rgba(31,31,35,.55)}
 .plan.hot::before{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#FFD3E7 0,#F27FB6 34%,#E6559E 60%,#B93C7C 100%);opacity:.9}
 .plan.hot>*{position:relative}
 .plan.hot .badge{background:var(--pink);color:var(--graphite)}
@@ -233,9 +234,9 @@ footer a:hover{color:var(--graphite)}
 dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%}
 dialog::backdrop{background:rgba(24,24,27,.86);backdrop-filter:blur(6px)}
 .lb{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
-.lb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:min(560px,100%);border-radius:22px;scrollbar-width:none}
+.lb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:min(560px,100%,calc((100vh - 130px) * .8));width:min(560px,100%,calc((100dvh - 130px) * .8));border-radius:22px;scrollbar-width:none;flex:none}
 .lb-track::-webkit-scrollbar{display:none}
-.lb-track img{flex:0 0 100%;scroll-snap-align:center;width:100%;aspect-ratio:4/5;object-fit:cover}
+.lb-track img{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
 .lb-bar{display:flex;align-items:center;gap:16px;margin-top:18px;color:#D6D6DC;font-size:15px}
 .lb .round{background:#2C2C31;color:#F2F2F4;box-shadow:none}
 .lb-close{position:absolute;top:18px;right:18px}
@@ -484,26 +485,10 @@ dialog::backdrop{background:rgba(24,24,27,.86);backdrop-filter:blur(6px)}
     <ol class="steps">
       <li><b>Созвон и бриф</b><span>Обсуждаем задачу, нишу и что должно быть на сайте.</span></li>
       <li><b>Структура и тексты</b><span>Собираю блоки по порядку. В «Про» пишу тексты сама.</span></li>
-      <li><b>Дизайн</b><span>Собираю дизайн по референсам: вашим или тем, что подобрала я.</span></li>
+      <li><b>Дизайн</b><span>Собираю дизайн по референсам: вашим или тем, что&nbsp;подобрала&nbsp;я.</span></li>
       <li><b>Правки</b><span>Вносим изменения в рамках кругов правок вашего тарифа.</span></li>
       <li><b>Запуск</b><span>Публикую сайт и подключаю форму заявки. Проверяю тестовую заявку.</span></li>
     </ol>
-  </div>
-</section>
-
-<section class="sec" id="faq">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="giant" aria-hidden="true">Вопросы</p>
-      <h2>Частые вопросы</h2>
-    </div>
-    <div class="faq">
-      <details><summary>Что нужно от меня для начала?<i><svg><use href="#plus"/></svg></i></summary><p>Для «Стандарта» нужны тексты, фото и логотип, если он есть. Для «Про» достаточно заполнить бриф и прислать фото: тексты я напишу сама.</p></details>
-      <details><summary>У меня нет референсов. Это проблема?<i><svg><use href="#plus"/></svg></i></summary><p>Нет, референсы я подберу сама: в «Стандарте» 1–2, в «Про» 3–5 под вашу нишу. Вы выберете, что нравится.</p></details>
-      <details><summary>Нужен ли свой домен?<i><svg><use href="#plus"/></svg></i></summary><p>Нет, сайт полностью работает на бесплатном хостинге. Если хотите свой адрес, например vashsait.com, или у вас уже есть хостинг, подключу его. Свой домен особенно пригодится, если планируете рекламу в Meta.</p></details>
-      <details><summary>Что, если нужны правки после запуска?<i><svg><use href="#plus"/></svg></i></summary><p>Круги правок после публикации уже входят в тариф. Потом можно взять ещё один круг за $50 или поддержку за $50 в месяц.</p></details>
-      <details><summary>Можно потом запустить рекламу на сайт?<i><svg><use href="#plus"/></svg></i></summary><p>Да, сайт сразу готов к рекламе. Таргетированную рекламу в Meta тоже можно заказать у меня отдельно: <a class="inl" href="https://karinapobedash.github.io/target/" target="_blank" rel="noopener">подробнее о рекламе</a>.</p></details>
-    </div>
   </div>
 </section>
 
@@ -536,6 +521,22 @@ dialog::backdrop{background:rgba(24,24,27,.86);backdrop-filter:blur(6px)}
         </div>
         <div class="ok" role="status"><b>Заявка отправлена</b>Отвечу в течение дня в мессенджере, который вы указали.</div>
       </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="giant" aria-hidden="true">Вопросы</p>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Что нужно от меня для начала?<i><svg><use href="#plus"/></svg></i></summary><p>Для «Стандарта» нужны тексты, фото и логотип, если он есть. Для «Про» достаточно заполнить бриф и прислать фото: тексты я напишу сама.</p></details>
+      <details><summary>У меня нет референсов. Это проблема?<i><svg><use href="#plus"/></svg></i></summary><p>Нет, референсы я подберу сама: в «Стандарте» 1–2, в «Про» 3–5 под вашу нишу. Вы выберете, что нравится.</p></details>
+      <details><summary>Нужен ли свой домен?<i><svg><use href="#plus"/></svg></i></summary><p>Нет, сайт полностью работает на бесплатном хостинге. Если хотите свой адрес, например vashsait.com, или у вас уже есть хостинг, подключу его. Свой домен особенно пригодится, если планируете рекламу в Meta.</p></details>
+      <details><summary>Что, если нужны правки после запуска?<i><svg><use href="#plus"/></svg></i></summary><p>Круги правок после публикации уже входят в тариф. Потом можно взять ещё один круг за $50 или поддержку за $50 в месяц.</p></details>
+      <details><summary>Можно потом запустить рекламу на сайт?<i><svg><use href="#plus"/></svg></i></summary><p>Да, сайт сразу готов к рекламе. Таргетированную рекламу в Meta тоже можно заказать у меня отдельно: <a class="inl" href="https://karinapobedash.github.io/target/" target="_blank" rel="noopener">подробнее о рекламе</a>.</p></details>
     </div>
   </div>
 </section>
@@ -596,18 +597,19 @@ document.querySelectorAll('.dots').forEach(function(d){
 });
 
 // lightbox
-var lb=document.getElementById('lb'), lt=document.getElementById('lbTrack'), cnt=document.getElementById('lbCount');
+var lb=document.getElementById('lb'), lt=document.getElementById('lbTrack'), cnt=document.getElementById('lbCount'), idx=0, st;
+function show(){cnt.textContent=(idx+1)+' / 5'}
+function go(i,smooth){idx=Math.max(0,Math.min(4,i));show();lt.scrollTo({left:idx*lt.clientWidth,behavior:smooth?'smooth':'auto'})}
 track.querySelectorAll('.work').forEach(function(b){
   b.addEventListener('click',function(){
     var w=b.dataset.w, t=b.dataset.t, h='';
-    for(var i=1;i<=5;i++) h+='<img src="img/works/'+w+'-'+i+'.jpg" alt="'+t+', слайд '+i+' из 5">';
-    lt.innerHTML=h; lt.scrollLeft=0; cnt.textContent='1 / 5'; lb.showModal();
+    for(var i=1;i<=5;i++) h+='<img src="img/works/'+w+'-'+i+'.jpg" width="1080" height="1350" alt="'+t+', слайд '+i+' из 5">';
+    lt.innerHTML=h; lb.showModal(); go(0); requestAnimationFrame(function(){go(0)});
   });
 });
-function cur(){return Math.round(lt.scrollLeft/lt.clientWidth)}
-lt.addEventListener('scroll',function(){cnt.textContent=(cur()+1)+' / 5'},{passive:true});
-document.getElementById('lbPrev').onclick=function(){lt.scrollTo({left:(cur()-1)*lt.clientWidth,behavior:'smooth'})};
-document.getElementById('lbNext').onclick=function(){lt.scrollTo({left:(cur()+1)*lt.clientWidth,behavior:'smooth'})};
+lt.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){idx=Math.max(0,Math.min(4,Math.round(lt.scrollLeft/lt.clientWidth)));show()},120)},{passive:true});
+document.getElementById('lbPrev').onclick=function(){go(idx-1,true)};
+document.getElementById('lbNext').onclick=function(){go(idx+1,true)};
 document.getElementById('lbClose').onclick=function(){lb.close()};
 lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb'))lb.close()});
 document.addEventListener('keydown',function(e){if(!lb.open)return;if(e.key==='ArrowRight')document.getElementById('lbNext').click();if(e.key==='ArrowLeft')document.getElementById('lbPrev').click()});
