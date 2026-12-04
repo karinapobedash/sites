@@ -172,9 +172,10 @@ h1{font:800 clamp(36px,4.6vw,64px)/1.04 var(--display);letter-spacing:-.045em;ma
 .extra{max-width:900px;margin:34px auto 0;border:1.5px dashed #C2C2C9;border-radius:var(--r);padding:28px 32px;display:grid;grid-template-columns:220px 1fr;gap:30px;align-items:start}
 .extra h3{font:700 20px/1.2 var(--display);letter-spacing:-.03em;margin:0 0 6px}
 .extra-head p{margin:0;color:var(--ink-soft);font-size:15px}
-.extra dl{margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:30px}
+.extra dl{margin:0;display:grid;grid-template-columns:1fr}
 .extra dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .extra dt{color:var(--ink-soft)}
+.extra dt{flex:none}
 .extra dd{margin:0;font-weight:600;text-align:right}
 .note{text-align:center;color:var(--ink-soft);font-size:15px;margin:40px auto 0;max-width:620px}
 
@@ -276,6 +277,9 @@ dialog::backdrop{background:rgba(24,24,27,.86);backdrop-filter:blur(6px)}
   .dots{display:flex}
   .extra{padding:24px 20px;margin-top:26px}
   .extra dl{grid-template-columns:1fr}
+  .extra dl div{flex-direction:column;gap:2px}
+  .extra dt{flex:auto}
+  .extra dd{text-align:left}
   .works-bar{display:none}
   .steps{grid-template-columns:1fr}
   .final{border-radius:32px;padding:38px 20px 22px;gap:34px}
@@ -374,7 +378,7 @@ dialog::backdrop{background:rgba(24,24,27,.86);backdrop-filter:blur(6px)}
     <div class="sec-head">
       <p class="giant" aria-hidden="true">Состав</p>
       <h2>Что входит</h2>
-      <p>Вы получаете не макет, а рабочий сайт: с доменом, формой и заявками.</p>
+      <p>Вы получаете не макет, а рабочий сайт: опубликованный, с формой и заявками.</p>
     </div>
     <div class="cards3">
       <article class="card">
@@ -411,7 +415,7 @@ dialog::backdrop{background:rgba(24,24,27,.86);backdrop-filter:blur(6px)}
           </svg>
         </div>
         <h3>Готов к рекламе</h3>
-        <p>Домен, политика конфиденциальности, адаптация под телефон. Пиксель Meta и Google Analytics поставлю по запросу, это входит в стоимость.</p>
+        <p>Сайт опубликован, есть политика конфиденциальности и версия для телефона. Пиксель Meta и Google Analytics поставлю по запросу, это входит в стоимость.</p>
       </article>
     </div>
   </div>
@@ -434,7 +438,7 @@ dialog::backdrop{background:rgba(24,24,27,.86);backdrop-filter:blur(6px)}
           <li><svg><use href="#check"/></svg>Ваши тексты, я их редактирую</li>
           <li><svg><use href="#check"/></svg>Дизайн по 1–2 референсам: вашим или тем, что подберу я</li>
           <li><svg><use href="#check"/></svg>Форма заявки: в Google Таблицу или Telegram на выбор</li>
-          <li><svg><use href="#check"/></svg>Подключение домена и политика конфиденциальности</li>
+          <li><svg><use href="#check"/></svg>Публикация на бесплатном хостинге и политика конфиденциальности</li>
           <li><svg><use href="#check"/></svg>Правки: 1 круг до публикации и 1 после, в течение 14 дней</li>
         </ul>
         <a class="btn btn-light" href="#contact" data-plan="Стандарт, $200">Выбрать<span class="arr"><svg><use href="#arr"/></svg></span></a>
@@ -449,7 +453,7 @@ dialog::backdrop{background:rgba(24,24,27,.86);backdrop-filter:blur(6px)}
           <li><svg><use href="#check"/></svg>Тексты по брифу, разбору вашей аудитории и конкурентов</li>
           <li><svg><use href="#check"/></svg>Подберу 3–5 референсов под вашу нишу, вы выбираете стиль</li>
           <li><svg><use href="#check"/></svg>Форма заявки: в Google Таблицу или Telegram на выбор</li>
-          <li><svg><use href="#check"/></svg>Подключение домена и политика конфиденциальности</li>
+          <li><svg><use href="#check"/></svg>Публикация на бесплатном хостинге и политика конфиденциальности</li>
           <li><svg><use href="#check"/></svg>Правки: 2 круга до публикации и 2 после, в течение 30 дней</li>
         </ul>
         <a class="btn btn-pink" href="#contact" data-plan="Про, $500">Выбрать<span class="arr"><svg><use href="#arr"/></svg></span></a>
@@ -462,7 +466,8 @@ dialog::backdrop{background:rgba(24,24,27,.86);backdrop-filter:blur(6px)}
         <div><dt>Ещё один блок</dt><dd>$30</dd></div>
         <div><dt>Ещё один круг правок</dt><dd>$50</dd></div>
         <div><dt>Поддержка сайта</dt><dd>$50 в месяц</dd></div>
-        <div><dt>Пиксель Meta, Google Analytics</dt><dd>входит в тариф, по запросу</dd></div>
+        <div><dt>Свой домен или ваш хостинг</dt><dd>по запросу, домен оплачивается отдельно</dd></div>
+        <div><dt>Пиксель Meta, Google Analytics</dt><dd>по запросу, входит в тариф</dd></div>
       </dl>
     </div>
     <p class="note">Если у вас есть брендбук, сохраню ваши шрифты, цвета и логотип в любом тарифе.</p>
@@ -481,7 +486,7 @@ dialog::backdrop{background:rgba(24,24,27,.86);backdrop-filter:blur(6px)}
       <li><b>Структура и тексты</b><span>Собираю блоки по порядку. В «Про» пишу тексты сама.</span></li>
       <li><b>Дизайн</b><span>Собираю дизайн по референсам: вашим или тем, что подобрала я.</span></li>
       <li><b>Правки</b><span>Вносим изменения в рамках кругов правок вашего тарифа.</span></li>
-      <li><b>Запуск</b><span>Подключаю домен и форму заявки. Проверяю тестовую заявку.</span></li>
+      <li><b>Запуск</b><span>Публикую сайт и подключаю форму заявки. Проверяю тестовую заявку.</span></li>
     </ol>
   </div>
 </section>
@@ -495,6 +500,7 @@ dialog::backdrop{background:rgba(24,24,27,.86);backdrop-filter:blur(6px)}
     <div class="faq">
       <details><summary>Что нужно от меня для начала?<i><svg><use href="#plus"/></svg></i></summary><p>Для «Стандарта» нужны тексты, фото и логотип, если он есть. Для «Про» достаточно заполнить бриф и прислать фото: тексты я напишу сама.</p></details>
       <details><summary>У меня нет референсов. Это проблема?<i><svg><use href="#plus"/></svg></i></summary><p>Нет, референсы я подберу сама: в «Стандарте» 1–2, в «Про» 3–5 под вашу нишу. Вы выберете, что нравится.</p></details>
+      <details><summary>Нужен ли свой домен?<i><svg><use href="#plus"/></svg></i></summary><p>Нет, сайт полностью работает на бесплатном хостинге. Если хотите свой адрес, например vashsait.com, или у вас уже есть хостинг, подключу его. Свой домен особенно пригодится, если планируете рекламу в Meta.</p></details>
       <details><summary>Что, если нужны правки после запуска?<i><svg><use href="#plus"/></svg></i></summary><p>Круги правок после публикации уже входят в тариф. Потом можно взять ещё один круг за $50 или поддержку за $50 в месяц.</p></details>
       <details><summary>Можно потом запустить рекламу на сайт?<i><svg><use href="#plus"/></svg></i></summary><p>Да, сайт сразу готов к рекламе. Таргетированную рекламу в Meta тоже можно заказать у меня отдельно: <a class="inl" href="https://karinapobedash.github.io/target/" target="_blank" rel="noopener">подробнее о рекламе</a>.</p></details>
     </div>
